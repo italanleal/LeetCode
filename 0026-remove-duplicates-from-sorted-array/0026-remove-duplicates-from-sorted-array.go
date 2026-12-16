@@ -3,9 +3,7 @@ func removeDuplicates(nums []int) int {
     read := 1
 
     for read < len(nums) {
-        a := nums[write-1]
-        b := nums[read] 
-        if a == b {
+        if nums[write-1] == nums[read] {
             read++
             continue
         } 
