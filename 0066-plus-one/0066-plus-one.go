@@ -9,7 +9,11 @@ func plusOne(digits []int) []int {
     }
 
     if digits[0] == 0 {
-        digits = append([]int{1}, digits...)
+        output := make([]int, len(digits) +1)
+        output[0] = 1
+        copy(output[1:], digits)
+
+        return output
     } 
     
     return digits
