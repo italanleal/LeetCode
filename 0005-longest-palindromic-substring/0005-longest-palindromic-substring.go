@@ -1,7 +1,7 @@
 func longestPalindrome(s string) string {
-    window := len(s)-1
+    
 
-    for window >= 0 {
+    for window := len(s)-1; window >= 0;  window--{
         WindowLoop:
             for i:=0; i+window < len(s); i++ {
                 for j:=0; j <= window; j++ {
@@ -11,7 +11,7 @@ func longestPalindrome(s string) string {
                 }
                 return s[i:i+window+1]
             }
-        window--
+       
     }
     return s
 }
