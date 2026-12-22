@@ -1,9 +1,10 @@
 func convert(s string, numRows int) string {
-    if len(s) <= numRows || len(s) <= 1 || numRows <= 1 {
+    if len(s) <= numRows || numRows <= 1 {
         return s
     }
 
-    cols := ((len(s) + numRows-1)/numRows)*(numRows-1)
+    cycle := 2*numRows - 2
+    cols := ((len(s) + cycle - 1) / cycle) * (numRows - 1)
     rows := numRows
     output := make([]byte, cols*rows)
     i := 0
@@ -36,7 +37,5 @@ func convert(s string, numRows int) string {
         }
     }
 
-    clear(output[n:])
-    output = output[:n]
-    return string(output)
+    return string(output[:n])
 }
